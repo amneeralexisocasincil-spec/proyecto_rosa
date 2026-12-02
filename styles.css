@@ -1,0 +1,140 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Consolas, monospace;
+    color: white;
+}
+
+.ventana {
+    width: min(95vw, 950px);
+    height: min(90vh, 750px);
+    background: #000;
+    border: 1px solid #202020;
+    box-shadow: 0 0 60px rgba(255, 35, 35, 0.07);
+    overflow: hidden;
+    position: relative;
+}
+
+.barra,
+.pie {
+    height: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    background: #090909;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.estado {
+    color: #ff5148;
+    text-shadow: 0 0 10px #ff5148;
+}
+
+.escenario {
+    height: calc(100% - 70px);
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.texto-inferior {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+}
+
+.instagram {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 1.5s ease,
+                transform 1.5s ease;
+}
+
+.instagram svg {
+    width: 85px;
+    height: 85px;
+    filter: drop-shadow(0 0 15px #ff168c);
+}
+
+.instagram h2 {
+    margin-top: 20px;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #ff245e;
+}
+
+.instagram p {
+    margin-top: 12px;
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+.instagram.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+@media (max-width: 600px) {
+
+    .ventana {
+        width: 100vw;
+        height: 85vh;
+        border: none;
+    }
+
+    .barra,
+    .pie {
+        font-size: 8px;
+        letter-spacing: 1px;
+        padding: 0 8px;
+    }
+
+    .instagram svg {
+        width: 70px;
+        height: 70px;
+    }
+
+    .instagram h2 {
+        font-size: 18px;
+    }
+
+    .texto-inferior {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+}
